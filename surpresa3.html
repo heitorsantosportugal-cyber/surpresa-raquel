@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Just for Raquel ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:grid;place-items:center;
+ background:radial-gradient(circle at top,#59234f,#100713 75%);
+ color:white;font-family:Georgia,serif;text-align:center;padding:20px
+}
+.card{
+ width:100%;max-width:440px;padding:35px 25px;
+ border:1px solid #ffffff25;border-radius:25px;
+ background:#ffffff0d;box-shadow:0 0 55px #ff77cc20
+}
+h1{color:#ffc7e9;font-size:38px}
+p{line-height:1.8;color:#f0d9e8}
+button{
+ background:#f2b8dc;color:#45152f;border:0;
+ padding:14px 24px;border-radius:30px;
+ font-size:16px;cursor:pointer;margin-top:18px
+}
+#message{font-size:19px;color:#ffd2eb;line-height:1.8;margin-top:25px}
+.heart{font-size:38px;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+</style>
+</head>
+<body>
+<div class="card">
+ <div class="heart">♡</div>
+ <p>UMA MENSAGEM PARA</p>
+ <h1>Raquel</h1>
+ <p>Tenho uma coisa para te dizer... mas vais ter de descobrir.</p>
+ <button onclick="start()">Estou curiosa 👀</button>
+ <div id="message"></div>
+ <div id="next"></div>
+</div>
+<script>
+const messages=[
+ "Sabes uma coisa? Tens uma capacidade incrível de me fazer sorrir sem sequer tentares.",
+ "Às vezes fico a olhar para ti e esqueço-me completamente do que ia dizer. KKKK",
+ "E quando sorris? Pronto. Já perdeste a discussão, porque fico sem argumentos. ❤️",
+ "Adoro a maneira como consegues transformar uma chamada normal num dos melhores momentos do meu dia.",
+ "E há uma coisa que quero que saibas...",
+ "Não sei como tive tanta sorte em encontrar-te, mas sei que quero continuar a escolher-te todos os dias.",
+ "Agora olha para a câmara e lembra-te: há alguém deste lado que está completamente encantado contigo. ❤️"
+];
+let i=0;
+function start(){
+ document.querySelector("button").style.display="none";
+ show();
+}
+function show(){
+ document.getElementById("message").textContent=messages[i];
+ i++;
+ document.getElementById("next").innerHTML=
+ i<messages.length?
+ '<button onclick="show()">Continua... ❤️</button>':
+ '<div class="heart">♥</div><p>Com carinho, o teu Heitor.</p>';
+}
+</script>
+</body>
+</html>
