@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Um jogo para Raquel ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:grid;place-items:center;
+ background:radial-gradient(circle,#50245e,#100817 75%);
+ color:white;font-family:Georgia,serif;text-align:center;padding:20px
+}
+.card{max-width:440px;width:100%;padding:30px 22px;
+ background:#ffffff10;border:1px solid #ffffff25;
+ border-radius:25px;box-shadow:0 0 40px #d28aff25}
+h1{color:#f0caff;font-size:34px}
+p{line-height:1.7;color:#eadbed}
+button{border:0;border-radius:25px;padding:13px 22px;
+ background:#e2b6f5;color:#35163f;font-size:16px;
+ cursor:pointer;margin:8px}
+#answer{min-height:90px;color:#f5d6ff;font-size:19px;
+ margin-top:22px;line-height:1.6}
+.small{font-size:13px;color:#c9a9d2}
+</style>
+</head>
+<body>
+<div class="card">
+ <p>♡ EXCLUSIVAMENTE PARA RAQUEL ♡</p>
+ <h1>Tens coragem? 👀</h1>
+ <p id="question">Tenho algumas perguntas para ti...<br>
+ Mas cuidado, a última é especial.</p>
+ <div id="buttons">
+ <button onclick="next()">COMEÇAR ❤️</button>
+ </div>
+ <div id="answer"></div>
+ <p class="small" id="progress"></p>
+</div>
+<script>
+const questions=[
+ ["Qual é a minha parte favorita do dia?",
+  "Quando posso falar contigo. Até uma chamada normal se torna especial. ❤️"],
+ ["Sabes o que acontece quando vejo uma mensagem tua?",
+  "O meu dia fica automaticamente melhor. E sim, fico à espera da próxima. 🙃"],
+ ["Se estivesses aqui agora, o que queria fazer?",
+  "Olhar para ti, dar-te um abraço e aproveitar cada segundo contigo. ❤️"],
+ ["Sabes o que mais gosto em nós?",
+  "Não preciso de fingir ser outra pessoa contigo. Posso simplesmente ser eu."],
+ ["Última pergunta... preparada?",
+  "Raquel, entre milhões de pessoas, tive a sorte de encontrar alguém que me faz sentir que o mundo é um lugar mais bonito. E essa pessoa és TU. Amo-te. ❤️"]
+];
+let index=0;
+function next(){
+ if(index>=questions.length)return;
+ document.getElementById("question").innerText=questions[index][0];
+ document.getElementById("answer").innerText="";
+ document.getElementById("buttons").innerHTML=
+ '<button onclick="reveal()">QUERO SABER 👀</button>';
+ document.getElementById("progress").innerText=
+ "Pergunta "+(index+1)+" de "+questions.length;
+}
+function reveal(){
+ document.getElementById("answer").innerText=questions[index][1];
+ index++;
+ document.getElementById("buttons").innerHTML=
+ index<questions.length?
+ '<button onclick="next()">PRÓXIMA ❤️</button>':
+ '<button onclick="restart()">LER OUTRA VEZ 🥹</button>';
+}
+function restart(){
+ index=0;
+ document.getElementById("answer").innerText="";
+ document.getElementById("progress").innerText="";
+ document.getElementById("question").innerHTML=
+ "Tenho algumas perguntas para ti...<br>Mas cuidado, a última é especial.";
+ document.getElementById("buttons").innerHTML=
+ '<button onclick="next()">COMEÇAR ❤️</button>';
+}
+</script>
+</body>
+</html>
